@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Template. Replace /ABSOLUTE/PATH/TO/whatsapp-connect, copy to
+     ~/Library/LaunchAgents/whatsapp-connect.http-reader.plist and load with launchctl.
+     A LaunchAgent runs in your login session so the Keychain is available. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>whatsapp-connect.http-reader</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/ABSOLUTE/PATH/TO/whatsapp-connect/scripts/http-reader.sh</string>
+  </array>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ThrottleInterval</key>
+  <integer>30</integer>
+  <key>StandardErrorPath</key>
+  <string>/tmp/whatsapp-connect.http-reader.err</string>
+</dict>
+</plist>

@@ -99,6 +99,8 @@ Set `binary_path` to the absolute path of your built `bin/whatsapp-connect`. Lea
 
 Claude Code asks before running tools that are not read-only, so `send_text` and `forward_media` stay behind its permission prompt. Keep them on ask rather than adding them to an allow list.
 
+For Claude Duet and Claude on the web, which run in the cloud, see [Claude Duet and Claude on the web](claude-duet.md).
+
 ## Cloud Cowork, Grok and Grok Bot
 
 These clients can connect to a remote MCP URL. The release design is a dedicated Streamable HTTP reader over HTTPS, authenticated for the individual account. It should expose status, chat listing, message search, context and saved group reads. The server should both list and enforce those allowed tools. The current local owner endpoint serves the owner's permissions and is unsuitable as this reader endpoint. The shared reader endpoint and client sign-in are still development work.
