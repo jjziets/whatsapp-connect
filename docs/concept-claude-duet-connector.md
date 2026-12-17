@@ -47,9 +47,35 @@ Separately: writes and native Events are currently mutually exclusive. Find out 
 
 **Quick path with no server change:** wrap the stdio owner with an off-the-shelf stdio-to-streamable-HTTP bridge on loopback, the same idea as OpenAI's tunnel client, and put the bearer check in the bridge or in ngrok. This is fine for trying it this week. The server flag is the cleaner long-term version.
 
-### Process ownership
+### Every client can read and send, at the same time
 
-One LaunchAgent owns the profile and serves HTTP with writes on. ngrok runs as a second LaunchAgent. Claude Code on the Mac and the Dot tunnel then open as readers, or point at the same owner. Pick this owner before switching, because whichever process starts first takes the profile.
+Requirement: Dot, Claude Code and Claude Duet all work side by side, and all of them can send. Switching between them, or using two at once, must never knock another one off or turn it read-only.
+
+Today that isn't the case. One process owns the profile and the WhatsApp connection, and every other process opens as a reader that can search but not send. Whichever client starts first wins.
+
+The fix is to separate the owner from the front doors:
+
+```
+                     +-> Dot           (OpenAI tunnel, stdio child)  --+
+WhatsApp <-> owner --+-> Claude Code   (stdio)                        +--> all read and send
+   daemon            +-> Claude Duet   (HTTP on loopback, via ngrok)  --+
+   (LaunchAgent)
+```
+
+- **One owner daemon.** A LaunchAgent that always runs, holds the WhatsApp connection, does the sync and is the only thing that talks to WhatsApp. No client process ever becomes the owner.
+- **Thin front doors.** Each client process (the stdio child for Dot, the stdio process for Claude Code, the HTTP endpoint for Duet) reads the archive directly, as readers do today. For sends, forwards and subscription changes it calls the owner over the existing authenticated loopback owner HTTP side listener (`owner_http.go`, header `X-WhatsApp-Owner-Authorization`, key in the Keychain). It doesn't refuse them as read-only.
+- **Approval stays with each client.** Dot shows its card, Claude shows its card. The owner just executes the confirmed, digest-checked payload that a front door hands it, and records which client sent it in the audit log.
+- **One outbox.** All sends go through the owner's existing outbox, so request IDs, replays and "never resend" behave the same whichever client asked.
+- **Startup order no longer matters.** If the daemon isn't running, front doors still read and report "owner offline" on a send, instead of taking over the profile.
+
+Server work:
+
+1. Add a daemon mode, `serve --owner-daemon`, that owns the profile and exposes only the owner side listener.
+2. Add a front-door mode, the default for stdio and HTTP when a daemon is found, that proxies write tools to the daemon.
+3. Relax `validateMessageServeOptions` so writes are allowed on any transport when proxied to the daemon. Direct writes still need the owner.
+4. Show the owner and the calling client in `whatsapp_status` and in the audit log.
+
+This also does away with the HTTP-owner change in the section above. The Duet endpoint becomes a front door like the others, so the daemon is the only owner.
 
 ## Permissions in Claude
 
@@ -73,7 +99,7 @@ Scheduled and other unattended runs get no write access. Because sends stay on A
 | Phase | Scope | Done when |
 | --- | --- | --- |
 | 0 | Test and merge the `claude-code-plugin` branch: plugin, HTTP reader, ngrok | Duet calls `whatsapp_status` and runs a digest from the phone |
-| 1 | Writes over HTTP: owner check, flag, token, tests in the repo's existing style. Or the bridge, as a quick trial. | "Tell Henry we're an hour away" from the Claude app arrives on Henry's phone |
+| 1 | Owner daemon plus front doors: Dot, Claude Code and Duet all read and send at the same time through one owner. Tests in the repo's existing style. The bridge is a quick trial before this. | "Tell Henry we're an hour away" works from Duet while Dot and Claude Code stay connected and can also send |
 | 2 | Group subscriptions: generalise the school-group list to any group, with add and remove from Claude | "Follow the soccer parents group" works from Duet |
 | 3 | Digests and family calendar: Duet scheduled tasks that summarise subscribed groups and create calendar events, with an email pass alongside | Morning digest lands with new school dates already in the calendar |
 | 4 | Photos: send new photos from the phone, not only forward archived ones | A photo reaches Lara from the Claude app |
