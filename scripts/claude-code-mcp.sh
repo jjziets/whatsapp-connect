@@ -21,4 +21,8 @@ if [ -z "${WHATSAPP_CONNECT_DATA_DIR:-}" ]; then
   unset WHATSAPP_CONNECT_DATA_DIR
 fi
 
+# Sends need the stdio owner plus Claude Code's own ask-before-writes prompt.
+case "${WHATSAPP_CONNECT_ENABLE_WRITES:-false}" in
+  true|1) exec "$BIN" serve --transport stdio --log-level warn --enable-message-writes ;;
+esac
 exec "$BIN" serve --transport stdio --log-level warn

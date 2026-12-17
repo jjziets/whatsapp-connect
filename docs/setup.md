@@ -97,7 +97,7 @@ claude plugin configure whatsapp-connect@whatsapp-connect
 
 Set `binary_path` to the absolute path of your built `bin/whatsapp-connect`. Leave `data_dir` empty for the default profile. Start a new Claude Code session, run `/mcp` to check that whatsapp-connect is connected, and ask Claude to call `whatsapp_status`. The same profile lock rules apply as for Claude Desktop: the first process to open the profile owns live sync and the rest open it as readers.
 
-Claude Code asks before running tools that are not read-only, so `send_text` and `forward_media` stay behind its permission prompt. Keep them on ask rather than adding them to an allow list.
+Sending is off by default. To reply from Claude Code, set `enable_message_writes` to true. Sends only work when this Claude Code process owns the profile, so stop any other owner first, such as the Dot tunnel or the HTTP reader. Claude Code asks before running `send_text` and `forward_media`; keep them on ask rather than adding them to an allow list.
 
 For Claude Duet and Claude on the web, which run in the cloud, see [Claude Duet and Claude on the web](claude-duet.md).
 

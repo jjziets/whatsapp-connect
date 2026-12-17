@@ -6,9 +6,11 @@ What you get remotely: `whatsapp_status`, chat listing, search, message context,
 
 **Risk.** Anyone holding the key and the URL can read your WhatsApp archive. Use a long random key, keep it only in the Keychain and in Claude's connector settings, put Cloudflare Access in front as a second check, and rotate the key if you suspect it leaked. WhatsApp Connect uses an unofficial WhatsApp client; read-only use carries less account risk than sending, but not none.
 
-## 1. Decide which process owns the profile
+## 1. Check which process owns the profile
 
-One process owns live sync for a profile. Others open it as readers, which can search but cannot edit the school-group list. For Duet digests the HTTP reader should be the always-on owner, so quit Claude Desktop, Claude Code and any local plugin host before you start it. Those clients then open the archive as readers alongside it.
+One process owns live sync for a profile and the others open it as readers. Readers can search everything the owner has synced but cannot edit the school-group list or send. If the Dot tunnel already owns your profile, leave it running: the HTTP reader opens as a reader and Duet can read. If nothing else runs all day, the HTTP reader becomes the owner. Check with `whatsapp_status` from any client once the reader is up.
+
+Sending from Duet is not available in this setup. The server allows sends only from a stdio owner with `--enable-message-writes`, which Claude Code can be when nothing else owns the profile.
 
 ## 2. Store the key in the Keychain
 

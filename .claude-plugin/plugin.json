@@ -8,7 +8,12 @@
   },
   "repository": "https://github.com/jjziets/whatsapp-connect",
   "license": "MIT",
-  "keywords": ["whatsapp", "mcp", "digest", "self-hosted"],
+  "keywords": [
+    "whatsapp",
+    "mcp",
+    "digest",
+    "self-hosted"
+  ],
   "userConfig": {
     "binary_path": {
       "type": "string",
@@ -21,6 +26,12 @@
       "title": "Profile directory",
       "description": "Absolute path to the paired WhatsApp Connect profile. Leave empty for the default profile in Application Support.",
       "default": ""
+    },
+    "enable_message_writes": {
+      "type": "boolean",
+      "title": "Allow owner-confirmed sends",
+      "description": "Turn on send_text and forward_media. They only work when this Claude Code process owns the profile, and Claude Code asks before each send. Leave off for read-only use.",
+      "default": false
     }
   }
 }

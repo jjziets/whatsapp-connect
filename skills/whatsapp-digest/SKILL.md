@@ -20,4 +20,4 @@ When the user asks for a weekly plan, use the previous seven days across every a
 
 ## Replies
 
-Do not send anything from this skill. If the user then asks to reply in a group, use `prepare_message`, show the complete preview, and send with `send_text` only through Claude Code's permission prompt, after the user approves that exact message.
+Do not send anything from this skill. If the user then asks to reply in a group, use `prepare_message` and show the complete preview. Send with `send_text` only through Claude Code's permission prompt, after the user approves that exact message. If `send_text` is not available, sending is turned off or this process is not the profile owner: say so and leave the message unsent.
