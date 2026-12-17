@@ -1,0 +1,26 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "whatsapp-connect",
+  "version": "1.0.2",
+  "description": "Private, self-hosted WhatsApp archive search and conversation context, persistent school-group selection, digests, and optional owner-confirmed text messaging, for Claude Code on the Mac that hosts the connector.",
+  "author": {
+    "name": "jjziets"
+  },
+  "repository": "https://github.com/jjziets/whatsapp-connect",
+  "license": "MIT",
+  "keywords": ["whatsapp", "mcp", "digest", "self-hosted"],
+  "userConfig": {
+    "binary_path": {
+      "type": "string",
+      "title": "Connector executable",
+      "description": "Absolute path to the whatsapp-connect executable you built, for example /Users/you/src/whatsapp-connect/bin/whatsapp-connect. Leave empty to use bin/whatsapp-connect inside the plugin folder.",
+      "default": ""
+    },
+    "data_dir": {
+      "type": "string",
+      "title": "Profile directory",
+      "description": "Absolute path to the paired WhatsApp Connect profile. Leave empty for the default profile in Application Support.",
+      "default": ""
+    }
+  }
+}

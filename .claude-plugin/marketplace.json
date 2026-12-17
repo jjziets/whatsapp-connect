@@ -1,0 +1,14 @@
+{
+  "name": "whatsapp-connect",
+  "owner": {
+    "name": "jjziets"
+  },
+  "description": "WhatsApp Connect: a self-hosted WhatsApp MCP connector for Claude Code.",
+  "plugins": [
+    {
+      "name": "whatsapp-connect",
+      "source": "./",
+      "description": "Self-hosted WhatsApp archive search, school-group digests and owner-confirmed replies for Claude Code."
+    }
+  ]
+}

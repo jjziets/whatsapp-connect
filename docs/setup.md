@@ -85,6 +85,20 @@ Fully quit and reopen Claude Desktop. Open **+ → Connectors** in the chat comp
 
 Ask Claude to call `whatsapp_status`, then search for a phrase you know is in your archive. Check the source chat and timestamp against the phone. The local server runs on your Mac and Claude can still process returned results through its cloud service. Claude documents desktop extensions and local MCP for Cowork running on your device. A distributable `.mcpb` extension can wrap this binary once that package is built and tested. [Local MCP setup](https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop) · [Cowork and remote connectors](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
 
+## Claude Code on the same Mac
+
+The repo is also a Claude Code plugin marketplace. The plugin starts your locally built connector over stdio and adds two skills: `whatsapp-school-groups` to choose the groups you follow and `whatsapp-digest` for daily or weekly digests. Build and pair first, using the steps above.
+
+```sh
+claude plugin marketplace add jjziets/whatsapp-connect
+claude plugin install whatsapp-connect@whatsapp-connect
+claude plugin configure whatsapp-connect@whatsapp-connect
+```
+
+Set `binary_path` to the absolute path of your built `bin/whatsapp-connect`. Leave `data_dir` empty for the default profile. Start a new Claude Code session, run `/mcp` to check that whatsapp-connect is connected, and ask Claude to call `whatsapp_status`. The same profile lock rules apply as for Claude Desktop: the first process to open the profile owns live sync and the rest open it as readers.
+
+Claude Code asks before running tools that are not read-only, so `send_text` and `forward_media` stay behind its permission prompt. Keep them on ask rather than adding them to an allow list.
+
 ## Cloud Cowork, Grok and Grok Bot
 
 These clients can connect to a remote MCP URL. The release design is a dedicated Streamable HTTP reader over HTTPS, authenticated for the individual account. It should expose status, chat listing, message search, context and saved group reads. The server should both list and enforce those allowed tools. The current local owner endpoint serves the owner's permissions and is unsuitable as this reader endpoint. The shared reader endpoint and client sign-in are still development work.
