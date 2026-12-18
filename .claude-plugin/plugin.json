@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
   "name": "whatsapp-connect",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "description": "Private, self-hosted WhatsApp archive search and conversation context, persistent school-group selection, digests, and optional owner-confirmed text messaging, for Claude Code on the Mac that hosts the connector.",
   "author": {
     "name": "jjziets"
@@ -18,7 +18,7 @@
     "binary_path": {
       "type": "string",
       "title": "Connector executable",
-      "description": "Absolute path to the whatsapp-connect executable you built, for example /Users/you/src/whatsapp-connect/bin/whatsapp-connect. Leave empty to use bin/whatsapp-connect inside the plugin folder.",
+      "description": "Absolute path to the client build (scripts/server.sh build-client writes bin-client/whatsapp-connect). Never the managed owner's bin/whatsapp-connect. Leave empty for bin-client/whatsapp-connect inside the plugin folder.",
       "default": ""
     },
     "data_dir": {
@@ -30,8 +30,14 @@
     "enable_message_writes": {
       "type": "boolean",
       "title": "Allow owner-confirmed sends",
-      "description": "Turn on send_text and forward_media. They only work when this Claude Code process owns the profile, and Claude Code asks before each send. Leave off for read-only use.",
+      "description": "Expose send and forward tools through the owner. Claude Code asks before each send. Only used with an owner HTTP URL. Leave off for read-only use.",
       "default": false
+    },
+    "owner_http_url": {
+      "type": "string",
+      "title": "Owner HTTP URL",
+      "description": "Side listener of the managed WhatsApp Connect owner, for example http://127.0.0.1:12345/mcp. Claude Code then connects to that owner and gets voice notes, images and (if allowed) sends. Empty means a read-only reader. Claude Code never takes the WhatsApp connection.",
+      "default": ""
     }
   }
 }
