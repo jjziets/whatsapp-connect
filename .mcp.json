@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "whatsapp-connect": {
+      "command": "${CLAUDE_PLUGIN_ROOT}/scripts/claude-code-mcp.sh",
+      "args": [],
+      "env": {
+        "WHATSAPP_CONNECT_BIN": "${user_config.binary_path}",
+        "WHATSAPP_CONNECT_DATA_DIR": "${user_config.data_dir}",
+        "WHATSAPP_OWNER_HTTP_URL": "${user_config.owner_http_url}",
+        "WHATSAPP_CONNECT_ENABLE_WRITES": "${user_config.enable_message_writes}"
+      }
+    }
+  }
+}

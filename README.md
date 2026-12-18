@@ -11,6 +11,8 @@
 | **ChatGPT / Dot**, including scheduled digests | Keep the WhatsApp Connect process and its private OpenAI tunnel running. The tunnel starts the connector in the setup below. You can close Codex once setup is complete. |
 | **Codex or ChatGPT Work with the local desktop plugin** | Keep the desktop host running for interactive use. It starts the local connector when needed. |
 | Claude Desktop and local Cowork | The local client starts the connector over stdio. |
+| **Claude Code** on the same Mac | Install the plugin from this repo. Claude Code starts the connector over stdio. See [Claude Code setup](docs/setup.md#claude-code-on-the-same-mac). |
+| **Claude Duet** and Claude on the web, including scheduled digests | Run the read-only HTTP reader as a LaunchAgent behind ngrok or Cloudflare Tunnel. See [Claude Duet setup](docs/claude-duet.md). |
 
 Claude on the web, cloud Cowork, Grok and Grok Bot need a separate authenticated reader endpoint. See the [remote client setup status](docs/setup.md#cloud-cowork-grok-and-grok-bot).
 
